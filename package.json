@@ -1,14 +1,14 @@
 {
   "name": "moongo-restoran",
   "productName": "Moongo Restoran",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Moongo restoran paneli için Windows uygulaması: siparişleri gösterir, fişleri seçilen yazıcıdan sessizce basar.",
   "main": "src/main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win --x64",
-    "dist:mac": "electron-builder --mac --publish never"
+    "dist:mac": "electron-builder --mac --universal --publish never"
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
@@ -59,7 +59,7 @@
         {
           "target": "dmg",
           "arch": [
-            "arm64"
+            "universal"
           ]
         }
       ],
