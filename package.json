@@ -1,0 +1,71 @@
+{
+  "name": "moongo-restoran",
+  "productName": "Moongo Restoran",
+  "version": "1.0.0",
+  "description": "Moongo restoran paneli için Windows uygulaması: siparişleri gösterir, fişleri seçilen yazıcıdan sessizce basar.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "tr.com.moongo.restoran",
+    "productName": "Moongo Restoran",
+    "artifactName": "Moongo-Restoran-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Moongo Restoran"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://moongo-panel.com.tr/desktop/"
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon-mac.png",
+      "category": "public.app-category.business",
+      "identity": null
+    }
+  }
+}
