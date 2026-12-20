@@ -19,6 +19,10 @@ if (!app.requestSingleInstanceLock()) {
 }
 
 function start() {
+  // The installed Mac app carries its own icon; this also shows the Moongo logo when run unpackaged.
+  if (process.platform === 'darwin' && app.dock) {
+    try { app.dock.setIcon(nativeImage.createFromPath(ICON)); } catch { /* the bundle's icon stays */ }
+  }
   // Windows needs no menu bar; on a Mac the Edit menu is what makes copy and paste work in the panel's fields.
   Menu.setApplicationMenu(process.platform === 'darwin'
     ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }])
@@ -149,11 +153,20 @@ ipcMain.handle('moongo:print-html', async (event, html, options) => {
     }, (success, reason) => (success ? resolve() : reject(new Error(reason || 'Yazıcı fişi kabul etmedi.')))));
     return { ok: true };
   } catch (error) {
-    return { ok: false, error: error && error.message ? error.message : 'Fiş yazdırılamadı.' };
+    return { ok: false, error: printerError(error && error.message) };
   } finally {
     receipt.destroy();
   }
 });
+
+/** Chromium's print errors in words the counter staff understand. */
+function printerError(reason) {
+  const text = String(reason || '');
+  if (/invalid devicename/i.test(text)) return 'Seçili yazıcı bulunamadı. Yazıcının açık ve bağlı olduğunu kontrol edin ya da Fiş yazdırma sayfasından yeniden seçin.';
+  if (/no printers available/i.test(text)) return 'Bu bilgisayarda yazıcı yok. Fiş yazıcısını bağlayıp Fiş yazdırma sayfasından seçin.';
+  if (/cancel/i.test(text)) return 'Yazdırma iptal edildi.';
+  return text ? `Fiş yazdırılamadı: ${text}` : 'Fiş yazdırılamadı.';
+}
 
 function setOpenAtLogin(open) {
   app.setLoginItemSettings({ openAtLogin: open, path: process.execPath });
