@@ -1,7 +1,7 @@
 {
   "name": "moongo-restoran",
   "productName": "Moongo Restoran",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Moongo restoran paneli için Windows uygulaması: siparişleri gösterir, fişleri seçilen yazıcıdan sessizce basar.",
   "main": "src/main.js",
   "private": true,
