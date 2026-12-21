@@ -132,7 +132,9 @@ ipcMain.handle('moongo:get-printers', async event => {
 
 ipcMain.handle('moongo:print-html', async (event, html, options) => {
   if (!fromPanel(event)) return { ok: false, error: 'Yazdırma bu sayfaya kapalı.' };
-  const widthMm = options.widthMm === 58 ? 58 : 80;
+  // The roll width the restaurant typed in, whole millimetres between 40 and 120 (80 when missing).
+  const typed = Math.round(Number(options && options.widthMm));
+  const widthMm = Number.isFinite(typed) ? Math.min(120, Math.max(40, typed)) : 80;
   // A hidden window as wide as the paper, so the receipt is laid out exactly as it prints.
   const receipt = new BrowserWindow({
     show: false,

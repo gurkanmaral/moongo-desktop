@@ -6,6 +6,7 @@ contextBridge.exposeInMainWorld('moongoDesktop', {
   getPrinters: () => ipcRenderer.invoke('moongo:get-printers'),
   printHtml: (html, options) => ipcRenderer.invoke('moongo:print-html', String(html), {
     printerName: options && typeof options.printerName === 'string' ? options.printerName : undefined,
-    widthMm: options && Number(options.widthMm) === 58 ? 58 : 80,
+    // Any roll width typed in the panel, 40-120 mm; the main process checks it again.
+    widthMm: options && Number.isFinite(Number(options.widthMm)) ? Number(options.widthMm) : 80,
   }),
 });
